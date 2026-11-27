@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { process } from "@/content/home";
+import { ProcessLoop } from "@/components/explainers/ProcessLoop";
 
 export function Process() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -25,6 +26,9 @@ export function Process() {
               A forward-deployed way of working: close to the people with the problem, accountable for the outcome, and
               honest about what the evidence says at every stage.
             </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ProcessLoop />
           </Reveal>
         </div>
 

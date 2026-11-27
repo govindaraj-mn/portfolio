@@ -112,3 +112,9 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Explainer step progress */
+@keyframes explainer-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

@@ -10,6 +10,7 @@ import { Tag } from "@/components/ui/Tag";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { BarChart } from "@/components/work/BarChart";
+import { ProjectExplainer } from "@/components/explainers/ProjectExplainer";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -112,6 +113,21 @@ export default async function CaseStudyPage({ params }: Params) {
       </header>
 
       <Container>
+        <section aria-labelledby="explainer-title" className="border-t border-white/[0.07] py-16 sm:py-20">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <Eyebrow>In 30 seconds</Eyebrow>
+              <h2 id="explainer-title" className="mt-4 font-display text-3xl text-paper sm:text-[2.6rem]">
+                See how it works
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm text-mist">Plays automatically. Pause, replay, or click any step to jump to it.</p>
+          </div>
+          <Reveal>
+            <ProjectExplainer slug={p.slug} />
+          </Reveal>
+        </section>
+
         <Block index="01" label="The problem">
           <Reveal>
             <p className="max-w-3xl font-display text-2xl leading-snug text-paper sm:text-[2rem]">{p.problem}</p>

@@ -5,7 +5,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { process } from "@/content/home";
+import { processSteps } from "@/content/home";
 import { ProcessLoop } from "@/components/explainers/ProcessLoop";
 
 export function Process() {
@@ -39,7 +39,7 @@ export function Process() {
             style={{ scaleY: fill }}
             className="absolute bottom-6 left-[27px] top-6 w-px origin-top bg-gradient-to-b from-gold via-gold to-gold/0"
           />
-          {process.map((s, i) => (
+          {processSteps.map((s, i) => (
             <Reveal as="li" key={s.step} delay={0.04 * i} className="relative grid grid-cols-[56px_1fr] gap-6 pb-14 last:pb-0">
               <span className="relative z-10 grid size-14 place-items-center rounded-full border border-gold/40 bg-ink font-mono text-sm text-gold">
                 {s.step}

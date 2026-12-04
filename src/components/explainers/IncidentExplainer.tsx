@@ -2,7 +2,7 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { AlertTriangle, Check, FileText, Search, Type } from "lucide-react";
-import { ExplainerPlayer, Typewriter, type ExplainerStep } from "./ExplainerPlayer";
+import { ExplainerPlayer, Typewriter, type ExplainerMode, type ExplainerStep } from "./ExplainerPlayer";
 import { cn } from "@/lib/cn";
 
 const steps: ExplainerStep[] = [
@@ -182,9 +182,10 @@ function Scene({ step, reduce }: { step: number; reduce: boolean }) {
   );
 }
 
-export function IncidentExplainer() {
+export function IncidentExplainer(mode: ExplainerMode) {
   return (
     <ExplainerPlayer
+      {...mode}
       title="How Incident-RAG finds a root cause"
       steps={steps}
       render={(step, reduce) => <Scene step={step} reduce={reduce} />}

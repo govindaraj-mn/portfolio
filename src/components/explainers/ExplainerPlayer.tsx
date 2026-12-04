@@ -7,7 +7,14 @@ import { cn } from "@/lib/cn";
 
 export type ExplainerStep = { label: string; caption: string; duration?: number };
 
-type Props = {
+/** Options used when an explainer is rendered for video recording. */
+export type ExplainerMode = {
+  /** "video" plays once, hides the controls and calls onComplete at the end. */
+  variant?: "default" | "video";
+  onComplete?: () => void;
+};
+
+type Props = ExplainerMode & {
   title: string;
   steps: ExplainerStep[];
   render: (step: number, reduce: boolean) => ReactNode;
@@ -27,7 +34,10 @@ export function ExplainerPlayer({
   steps,
   render,
   note = "Animated illustration with sample data — not a screen recording of the live system.",
+  variant = "default",
+  onComplete,
 }: Props) {
+  const video = variant === "video";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const reduce = !!useReducedMotion();
@@ -36,8 +46,8 @@ export function ExplainerPlayer({
   const [runId, setRunId] = useState(0);
 
   useEffect(() => {
-    if (reduce) setPlaying(false);
-  }, [reduce]);
+    if (reduce && !video) setPlaying(false);
+  }, [reduce, video]);
 
   const active = playing && inView;
   const isLast = step === steps.length - 1;
@@ -45,9 +55,16 @@ export function ExplainerPlayer({
 
   useEffect(() => {
     if (!active) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % steps.length), ms);
+    const t = setTimeout(() => {
+      if (video && isLast) {
+        setPlaying(false);
+        onComplete?.();
+        return;
+      }
+      setStep((s) => (s + 1) % steps.length);
+    }, ms);
     return () => clearTimeout(t);
-  }, [active, step, ms, steps.length, runId]);
+  }, [active, step, ms, steps.length, runId, video, isLast, onComplete]);
 
   const goTo = (i: number) => {
     setStep(i);
@@ -71,7 +88,7 @@ export function ExplainerPlayer({
           <span className={cn("size-1.5 shrink-0 rounded-full", active ? "animate-pulse bg-gold" : "bg-white/25")} aria-hidden />
           <span className="truncate">{title}</span>
         </p>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className={cn("flex shrink-0 items-center gap-1.5", video && "hidden")}>
           <button
             type="button"
             onClick={replay}

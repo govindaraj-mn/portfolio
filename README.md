@@ -1,6 +1,6 @@
-# Govind Raj — Personal Site
+# Govindaraj M N — Personal Site
 
-A personal website for Govind Raj, a Forward Deployed Engineer and AI Solutions Architect. It is built with Next.js 15, TypeScript, Tailwind CSS v4, Framer Motion and a custom WebGL hero made with Three.js and React Three Fiber.
+A personal website for Govindaraj M N, an AI Forward Deployed Engineer. It is built with Next.js 15, TypeScript, Tailwind CSS v4, Framer Motion and a custom WebGL hero made with Three.js and React Three Fiber.
 
 ## What's inside
 

@@ -25,7 +25,7 @@ export function ContactCTA() {
             Have a problem worth <em className="text-gold-gradient">solving with AI?</em>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-mist">
-            Whether you&apos;re hiring a Forward Deployed Engineer or exploring an AI project, tell me about the problem.
+            Whether you&apos;re hiring an AI Forward Deployed Engineer or exploring an AI project, tell me about the problem.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <ButtonLink href="/contact">Start a conversation</ButtonLink>

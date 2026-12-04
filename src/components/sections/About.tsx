@@ -37,7 +37,7 @@ export function About() {
             <Reveal delay={0.1}>
               <div className="space-y-6 text-lg leading-relaxed text-mist sm:text-xl">
                 <p>
-                  I&apos;m Govind — an engineer focused on building{" "}
+                  I&apos;m Govindaraj (Govind to most people) — an engineer focused on building{" "}
                   <span className="text-paper">AI-powered solutions for real business problems</span>. I work at the
                   intersection of business, AI engineering and software delivery: understanding how a team actually
                   works, designing something practical, and taking it all the way to a running system.

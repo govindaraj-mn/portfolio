@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const inquiryTypes = [
-  "Hiring — Forward Deployed Engineer role",
+  "Hiring — AI Forward Deployed Engineer role",
   "AI opportunity assessment",
   "Proof of concept",
   "Custom AI application",

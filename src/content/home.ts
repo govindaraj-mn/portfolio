@@ -110,7 +110,7 @@ export const services: Service[] = [
   },
 ];
 
-export const process = [
+export const processSteps = [
   {
     step: "01",
     title: "Discover",

@@ -91,7 +91,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.75 }}
           className="mt-8 max-w-xl text-lg leading-relaxed text-mist sm:text-xl"
         >
-          Forward Deployed Engineer building practical AI systems, intelligent agents and enterprise applications —{" "}
+          AI Forward Deployed Engineer building practical systems, intelligent agents and enterprise applications —{" "}
           <span className="text-paper">from problem discovery to production deployment.</span>
         </motion.p>
 

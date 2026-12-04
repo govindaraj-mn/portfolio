@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Discuss an AI project or a Forward Deployed Engineer role with Govind Raj.",
+  description: "Discuss an AI project or an AI Forward Deployed Engineer role with Govindaraj M N.",
   alternates: { canonical: "/contact" },
 };
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
               Let&apos;s talk about the <em className="text-gold-gradient">problem.</em>
             </h1>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-mist">
-              Hiring for a Forward Deployed Engineer or AI engineering role, or exploring an AI project for your business?
+              Hiring for an AI Forward Deployed Engineer or AI engineering role, or exploring an AI project for your business?
               Share some context and I&apos;ll get back to you.
             </p>
           </Reveal>

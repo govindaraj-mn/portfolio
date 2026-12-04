@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Check, Database, Loader2, MapPin, User } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ExplainerPlayer, Typewriter, type ExplainerStep } from "./ExplainerPlayer";
+import { ExplainerPlayer, Typewriter, type ExplainerMode, type ExplainerStep } from "./ExplainerPlayer";
 import { cn } from "@/lib/cn";
 
 const steps: ExplainerStep[] = [
@@ -169,9 +169,10 @@ function Scene({ step, reduce }: { step: number; reduce: boolean }) {
   );
 }
 
-export function CopilotExplainer() {
+export function CopilotExplainer(mode: ExplainerMode) {
   return (
     <ExplainerPlayer
+      {...mode}
       title="How the AI sales coach answers a question"
       steps={steps}
       render={(step, reduce) => <Scene step={step} reduce={reduce} />}

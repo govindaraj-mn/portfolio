@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { process } from "@/content/home";
+import { processSteps } from "@/content/home";
 
 const SIZE = 280;
 const C = SIZE / 2;
@@ -17,17 +17,17 @@ export function ProcessLoop() {
 
   useEffect(() => {
     if (!inView || reduce) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % process.length), 2600);
+    const t = setInterval(() => setActive((a) => (a + 1) % processSteps.length), 2600);
     return () => clearInterval(t);
   }, [inView, reduce]);
 
-  const points = process.map((_, i) => {
-    const a = (i / process.length) * Math.PI * 2 - Math.PI / 2;
+  const points = processSteps.map((_, i) => {
+    const a = (i / processSteps.length) * Math.PI * 2 - Math.PI / 2;
     return { x: C + Math.cos(a) * R, y: C + Math.sin(a) * R };
   });
   const circumference = 2 * Math.PI * R;
-  const progress = (active + 1) / process.length;
-  const current = process[active];
+  const progress = (active + 1) / processSteps.length;
+  const current = processSteps[active];
 
   return (
     <div ref={ref} className="mt-12 flex items-center gap-8">
@@ -56,10 +56,10 @@ export function ProcessLoop() {
 
         {points.map((p, i) => (
           <button
-            key={process[i].title}
+            key={processSteps[i].title}
             type="button"
             onClick={() => setActive(i)}
-            aria-label={`${process[i].step} ${process[i].title}`}
+            aria-label={`${processSteps[i].step} ${processSteps[i].title}`}
             aria-pressed={i === active}
             className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border font-mono text-[11px] transition-all duration-500"
             style={{
@@ -71,7 +71,7 @@ export function ProcessLoop() {
               boxShadow: i === active ? "0 0 30px -4px rgba(201,169,110,0.7)" : "none",
             }}
           >
-            {process[i].step}
+            {processSteps[i].step}
           </button>
         ))}
 

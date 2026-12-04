@@ -1,5 +1,5 @@
 {
-  "name": "govind-raj-portfolio",
+  "name": "govindaraj-portfolio",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ask:index": "tsx --env-file-if-exists=.env.local scripts/build-ask-index.ts",
+    "ask:eval": "tsx --env-file-if-exists=.env.local scripts/eval-ask.ts"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@react-three/fiber": "^9.1.2",
     "framer-motion": "^12.9.2",
     "lucide-react": "^0.511.0",
@@ -29,6 +32,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "15.5",
     "tailwindcss": "^4.1.7",
+    "tsx": "^4.23.15",
     "typescript": "^5.8.3"
   }
 }

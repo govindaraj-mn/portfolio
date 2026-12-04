@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Github, Info } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
+import { site } from "@/lib/site";
+import { caseSection } from "@/lib/case-sections";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -30,9 +32,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-function Block({ index, label, title, children }: { index: string; label: string; title?: string; children: React.ReactNode }) {
+function Block({ id, index, label, title, children }: { id: string; index: string; label: string; title?: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-8 border-t border-white/[0.07] py-16 sm:py-20 lg:grid-cols-[260px_1fr] lg:gap-16">
+    <section id={id} className="scroll-mt-24 grid gap-8 border-t border-white/[0.07] py-16 sm:py-20 lg:grid-cols-[260px_1fr] lg:gap-16">
       <Reveal>
         <Eyebrow index={index}>{label}</Eyebrow>
       </Reveal>
@@ -60,7 +62,7 @@ export default async function CaseStudyPage({ params }: Params) {
     "@type": "CreativeWork",
     name: p.title,
     description: p.summary,
-    author: { "@type": "Person", name: "Govind Raj" },
+    author: { "@type": "Person", name: site.name },
     url: p.links[0]?.href,
   };
 
@@ -128,13 +130,13 @@ export default async function CaseStudyPage({ params }: Params) {
           </Reveal>
         </section>
 
-        <Block index="01" label="The problem">
+        <Block id={caseSection.problem} index="01" label="The problem">
           <Reveal>
             <p className="max-w-3xl font-display text-2xl leading-snug text-paper sm:text-[2rem]">{p.problem}</p>
           </Reveal>
         </Block>
 
-        <Block index="02" label="Why it matters">
+        <Block id={caseSection.why} index="02" label="Why it matters">
           <ul className="grid gap-4 md:grid-cols-3">
             {p.whyItMatters.map((w, k) => (
               <Reveal as="li" key={k} delay={k * 0.06} className="panel rounded-2xl p-6">
@@ -145,7 +147,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </ul>
         </Block>
 
-        <Block index="03" label="Solution">
+        <Block id={caseSection.solution} index="03" label="Solution">
           <Reveal>
             <p className="mb-10 max-w-3xl text-lg leading-relaxed text-paper/90 sm:text-xl">{p.solution}</p>
           </Reveal>
@@ -159,7 +161,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </ul>
         </Block>
 
-        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+        <section id={caseSection.architecture} className="scroll-mt-24 border-t border-white/[0.07] py-16 sm:py-20">
           <Reveal>
             <Eyebrow index="04">Architecture</Eyebrow>
           </Reveal>
@@ -168,7 +170,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </Reveal>
         </section>
 
-        <Block index="05" label="Technology">
+        <Block id={caseSection.technology} index="05" label="Technology">
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {p.stack.map((g) => (
               <div key={g.group}>
@@ -185,7 +187,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </dl>
         </Block>
 
-        <Block index="06" label="Implementation">
+        <Block id={caseSection.implementation} index="06" label="Implementation">
           <ol className="space-y-10">
             {p.implementation.map((it, k) => (
               <Reveal as="li" key={it.title} className="grid gap-3 sm:grid-cols-[48px_1fr]">
@@ -211,7 +213,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </Reveal>
         </Block>
 
-        <Block index="07" label="Evidence" title="What the repository shows.">
+        <Block id={caseSection.evidence} index="07" label="Evidence" title="What the repository shows.">
           <p className="-mt-4 mb-8 text-mist">{p.evidence.intro}</p>
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
             {p.evidence.metrics.map((m, k) => (
@@ -229,7 +231,7 @@ export default async function CaseStudyPage({ params }: Params) {
           )}
         </Block>
 
-        <Block index="08" label="Decisions & limits">
+        <Block id={caseSection.decisions} index="08" label="Decisions & limits">
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
               <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fog">Key decisions</h3>
@@ -253,7 +255,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </div>
         </Block>
 
-        <Block index="09" label="Source">
+        <Block id={caseSection.source} index="09" label="Source">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             {p.links.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 text-paper transition-colors hover:text-gold-soft">

@@ -1,8 +1,13 @@
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (
+    <>
+    <Header />
+    <main id="main" tabIndex={-1} className="outline-none">
     <section className="grid min-h-[80vh] place-items-center pt-24">
       <Container className="text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">404 — Not found</p>
@@ -16,5 +21,8 @@ export default function NotFound() {
         </div>
       </Container>
     </section>
+    </main>
+    <Footer />
+    </>
   );
 }

@@ -8,6 +8,15 @@
 
 const trim = (value: string | undefined) => (value ?? "").trim();
 
+/**
+ * Canonical URL for SEO, the sitemap and share previews. Set NEXT_PUBLIC_SITE_URL to
+ * override; on Vercel it otherwise falls back to the project's production domain,
+ * which follows a custom domain automatically. Only used on the server.
+ */
+const vercelProduction = trim(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+const siteUrl =
+  trim(process.env.NEXT_PUBLIC_SITE_URL) || (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
+
 export const site = {
   name: "Govindaraj M N",
   shortName: "Govindaraj",
@@ -17,7 +26,7 @@ export const site = {
   description:
     "AI Forward Deployed Engineer building practical systems, intelligent agents and enterprise applications — from problem discovery to production deployment.",
   location: "Bengaluru, India",
-  url: trim(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000",
+  url: siteUrl,
   links: {
     github: "https://github.com/govindaraj-mn",
     linkedin: trim(process.env.NEXT_PUBLIC_LINKEDIN_URL),

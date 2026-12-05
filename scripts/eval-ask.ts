@@ -36,6 +36,13 @@ const cases: { q: string; expect: string[] }[] = [
   { q: "What are his engineering principles?", expect: ["profile:principles"] },
   { q: "How was data leakage avoided in evaluation?", expect: ["incident-intelligence:solution-3", "support-ticket-intelligence:implementation-1"] },
   { q: "Where is the source code?", expect: ["fmcg-retailer-intelligence:source", "incident-intelligence:source", "support-ticket-intelligence:source"] },
+  { q: "Can his agent fix production problems on its own?", expect: ["incident-response-agent:solution-3", "incident-response-agent:implementation-1", "incident-response-agent:decisions", "incident-response-agent:overview"] },
+  { q: "Has he worked with MCP?", expect: ["incident-response-agent:solution-2", "incident-response-agent:technology"] },
+  { q: "What happens when the agent isn't sure of the cause?", expect: ["incident-response-agent:solution-4", "incident-response-agent:decisions"] },
+  { q: "How safe is the incident agent?", expect: ["incident-response-agent:evidence", "incident-response-agent:implementation-1", "incident-response-agent:overview"] },
+  { q: "How do salespeople log retailer complaints?", expect: ["resolveiq:solution-1", "resolveiq:overview", "resolveiq:problem"] },
+  { q: "When does a complaint get escalated to a manager?", expect: ["resolveiq:implementation-2", "resolveiq:solution-4"] },
+  { q: "Does ResolveIQ work without an internet connection?", expect: ["resolveiq:decisions", "resolveiq:solution", "resolveiq:implementation-1"] },
 ];
 
 async function main() {

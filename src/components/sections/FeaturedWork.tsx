@@ -19,7 +19,7 @@ export function FeaturedWork() {
               <em className="text-gold-gradient">measured honestly.</em>
             </>
           }
-          intro="Three case studies across agentic applications, retrieval and production NLP. Each is a personal project with public code — the numbers come from the repositories, not from marketing."
+          intro="Five case studies across agentic applications, retrieval, enterprise workflow and production NLP. Each is a personal project with public code — the numbers come from the repositories, not from marketing."
         />
         <div className="mt-16 space-y-6">
           {projects.map((p, i) => (

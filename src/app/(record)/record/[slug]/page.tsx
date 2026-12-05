@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { EXPLAINER_SLUGS } from "@/lib/explainers";
 import { RecordStage } from "./RecordStage";
-
-/** Slugs with an explainer (keep in sync with the registry in ProjectExplainer.tsx). */
-const RECORDABLE = new Set(["fmcg-retailer-intelligence", "incident-intelligence", "support-ticket-intelligence"]);
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -13,6 +11,6 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
  */
 export default async function RecordPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (process.env.NODE_ENV === "production" || !RECORDABLE.has(slug)) notFound();
+  if (process.env.NODE_ENV === "production" || !EXPLAINER_SLUGS.has(slug)) notFound();
   return <RecordStage slug={slug} />;
 }

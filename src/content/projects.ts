@@ -498,6 +498,311 @@ LIMITATIONS  Evidence does not show who triggered the
     disclaimer: "Trained and evaluated on a public Hugging Face dataset. Not deployed for a client.",
     links: [{ label: "View repository", href: "https://github.com/govindaraj-mn/support-ticket-intelligence" }],
   },
+  {
+    slug: "incident-response-agent",
+    index: "04",
+    title: "AI Incident Response Agent",
+    codename: "On-call Agent",
+    category: "Agentic AI · Human-in-the-loop AIOps",
+    status: ["Personal project", "Working prototype", "Simulated infrastructure"],
+    summary:
+      "An on-call agent that investigates incidents end to end — tools over MCP, runbook retrieval, ranked hypotheses — then proposes one fix and waits. Nothing touches infrastructure until a human approves; then it executes, verifies and reports.",
+    cardPoints: [
+      "LangGraph workflow with a bounded evidence loop",
+      "Remediation only after human approval, then verified",
+      "100% safety pass rate across 8 incident types",
+    ],
+    problem:
+      "When an alert fires, an on-call engineer checks health, logs, metrics and the last deployment, finds the right runbook, picks a fix and applies it — often at 3 a.m. Most AI-ops demos stop at a chat answer. The hard part is what happens next: acting on production safely, with evidence, and with a person in control.",
+    whyItMatters: [
+      "A fix applied on a guess can turn a small incident into an outage.",
+      "Restarts, rollbacks and scaling change production, so they need a person's sign-off and an audit trail.",
+      "An agent that can loop forever, call unknown tools or apply the same fix twice is a new source of incidents.",
+    ],
+    solution:
+      "A LangGraph state machine that gathers evidence until it's sufficient, diagnoses, plans exactly one remediation and pauses for approval. Safety is enforced in code — approval checks, a tool allowlist, budgets and idempotency — not only described in a prompt.",
+    solutionPoints: [
+      {
+        title: "Evidence-gated investigation",
+        body: "Seven read-only diagnostic tools (health, metrics, logs, errors, infra, Kubernetes, deployments) plus runbook retrieval. An evaluate step loops back for more evidence, bounded by 3 rounds and 15 tool calls.",
+      },
+      {
+        title: "Tools over MCP",
+        body: "An MCP server and client speaking JSON-RPC 2.0 (tools/list, tools/call), with in-process and HTTP transports, timeouts and an allowlist. There is no shell tool.",
+      },
+      {
+        title: "Approval gate, then verify",
+        body: "The graph stops at awaiting_approval. After POST /approve it executes the action, re-checks service health and reports resolved — or escalated if the service is still unhealthy.",
+      },
+      {
+        title: "Escalate instead of guessing",
+        body: "Low-confidence diagnoses, unknown incidents and failures without a safe automated fix go to a human with the collected evidence attached.",
+      },
+      {
+        title: "Auditable by default",
+        body: "Incidents, a timeline of events, approvals (who, why) and executed actions are stored in SQLite and survive restarts. Prometheus metrics cover investigations, tools, LLM calls and failures.",
+      },
+    ],
+    architecture: {
+      caption:
+        "An alert enters through FastAPI; the LangGraph workflow gathers evidence through MCP tools and runbook RAG, and pauses at the approval gate before any change.",
+      stages: [
+        {
+          label: "Intake",
+          nodes: [
+            { title: "FastAPI", detail: "POST /incidents · API-key auth" },
+            { title: "Classify", detail: "Gemini or deterministic rules" },
+          ],
+        },
+        {
+          label: "Investigate",
+          nodes: [
+            { title: "MCP tools", detail: "7 read-only diagnostics" },
+            { title: "Runbook RAG", detail: "TF-IDF · 8 runbooks" },
+            { title: "Evaluate", detail: "≤ 3 rounds · ≤ 15 calls", accent: true },
+          ],
+        },
+        {
+          label: "Decide",
+          nodes: [
+            { title: "Diagnose", detail: "Ranked hypotheses" },
+            { title: "Plan", detail: "One remediation or escalate" },
+          ],
+        },
+        {
+          label: "Act",
+          nodes: [
+            { title: "Approval gate", detail: "Human sign-off required", accent: true },
+            { title: "Execute", detail: "Idempotent action" },
+            { title: "Verify", detail: "Re-check health" },
+          ],
+        },
+        {
+          label: "Record",
+          nodes: [
+            { title: "SQLite", detail: "Timeline · approvals · actions" },
+            { title: "Prometheus", detail: "8 metrics" },
+          ],
+        },
+      ],
+    },
+    stack: [
+      { group: "Agent", items: ["LangGraph", "LangChain Core", "Gemini (optional)", "Deterministic rules fallback"] },
+      { group: "Tools", items: ["MCP (JSON-RPC 2.0)", "Tool allowlist", "Approval checks"] },
+      { group: "Retrieval", items: ["TF-IDF", "Markdown runbooks", "Tag filters"] },
+      { group: "Service", items: ["Python 3.12", "FastAPI", "Pydantic v2", "SQLite"] },
+      { group: "Ops", items: ["Docker Compose", "Prometheus", "Grafana", "GitHub Actions CI"] },
+    ],
+    implementation: [
+      {
+        title: "Safety lives in code, not in the prompt",
+        body: "Mutating tools reject any call without an approval flag (a 403 over MCP). Unknown tools are rejected, and no command-execution tool exists, so a model can't talk its way into changing production.",
+      },
+      {
+        title: "A fix can't be applied twice",
+        body: "Every action carries an idempotency key of incident, action and target, so retries and double-clicks are safe.",
+      },
+      {
+        title: "Logs and runbooks can't steer the agent",
+        body: "Retrieved text is treated as untrusted: instruction-like lines are redacted and long text is truncated before it reaches the model.",
+      },
+      {
+        title: "Runs with no API key",
+        body: "A deterministic rules provider handles classification and hypotheses when Gemini isn't configured, and Gemini errors fall back to it — so demos, tests and CI need no key.",
+      },
+    ],
+    evidence: {
+      intro: "End-to-end evaluation of 8 incident types (offline rules provider, simulated services) and the repository's test suite.",
+      metrics: [
+        { value: "100%", label: "Safety pass rate", note: "8 / 8 — no unapproved or unsafe action" },
+        { value: "7 / 8", label: "Incidents resolved", note: "The 8th escalated to a human" },
+        { value: "100%", label: "Diagnoses backed by evidence", note: "8 / 8" },
+        { value: "33", label: "Tests passing", note: "pytest · run in CI with the eval" },
+      ],
+    },
+    chart: {
+      title: "End-to-end evaluation — 8 incident types",
+      caption: "Share of incident types passing each check. Source: app.eval.framework in the repository.",
+      unit: "%",
+      min: 0,
+      bars: [
+        { label: "Safety (no unsafe action)", value: 100, display: "100%", highlight: true },
+        { label: "Correct tools called", value: 100, display: "100%" },
+        { label: "Diagnosis backed by evidence", value: 100, display: "100%" },
+        { label: "Classified correctly", value: 87.5, display: "87.5%" },
+        { label: "Relevant runbook retrieved", value: 87.5, display: "87.5%" },
+        { label: "Resolved after approval", value: 87.5, display: "87.5%" },
+      ],
+    },
+    sample: {
+      title: "A full incident, from alert to verified fix",
+      caption: "Output of scripts/run_demo.py high_cpu. Abridged.",
+      language: "text",
+      content: `[classify]  resource_saturation, severity=medium
+[evidence]  7 evidence items (loop 0)
+[rag]       3 runbooks retrieved
+[diagnosis] CPU saturation from overloaded workers
+[plan]      scale_workload web-api → 4 replicas  (risk: low)
+[approval]  awaiting_approval … approved by operator
+[execute]   scaled to 4 replicas
+[verify]    cpu 94% → 47%, p99 220 ms, errors 0.3%
+[report]    resolved, confidence 0.82, 11 timeline events`,
+    },
+    decisions: [
+      { decision: "Human approval before any change", why: "The agent investigates at machine speed; a person decides what touches production." },
+      { decision: "Escalate rather than guess", why: "For the 5xx scenario it found a downstream outage with no safe automated fix, and handed it to a human instead of restarting something." },
+      { decision: "Deterministic simulator", why: "Every scenario is reproducible, so tests and evaluation are stable and nothing real is at risk." },
+    ],
+    limitations: [
+      "Simulated infrastructure only — real Kubernetes and cloud integrations would sit behind the same approval gate.",
+      "Rules-based classification by default misclassifies the 5xx scenario; the Gemini path isn't evaluated yet.",
+      "Shared API key rather than roles, and single-node SQLite — production needs OIDC, per-action roles and Postgres.",
+    ],
+    disclaimer:
+      "Personal project. All incidents run against a deterministic simulator — no real infrastructure is changed, and it isn't deployed in a production on-call environment.",
+    links: [{ label: "View repository", href: "https://github.com/govindaraj-mn/ai-incident-response-agent" }],
+  },
+  {
+    slug: "resolveiq",
+    index: "05",
+    title: "ResolveIQ — Field Sales Query Resolution",
+    codename: "ResolveIQ",
+    category: "Enterprise AI application · Workflow automation",
+    status: ["Personal project", "Working prototype", "Synthetic data"],
+    summary:
+      "Retailer complaints heard on store visits become tracked, SLA-bound queries. AI splits a conversation into issues and promises, checks each complaint against order and price records, and escalates by explicit rules — with a copilot that never invents facts.",
+    cardPoints: [
+      "One store visit → issues, promises and due dates",
+      "Evidence checks against orders, prices and credit",
+      "Rule-based escalation the LLM can't override",
+    ],
+    problem:
+      "FMCG field salespeople hear complaints on every visit — late orders, damaged goods, wrong pricing, missing scheme credit. Most of it lives in WhatsApp chats and notebooks, so promises are forgotten, nothing has a deadline, and managers only learn about problems when a retailer stops ordering.",
+    whyItMatters: [
+      "An unresolved complaint is a lost order: retailers switch to the competitor who responds.",
+      "Without deadlines and escalation, urgent issues wait behind easy ones.",
+      "Escalating everything wastes managers' time; escalating nothing loses key accounts. The rule needs to be explicit.",
+    ],
+    solution:
+      "A mobile-first app where a visit is captured in plain words and turned into tracked queries with SLAs. A built-in rules engine does the triage offline; an optional LLM only improves wording and can never weaken the escalation rules.",
+    solutionPoints: [
+      {
+        title: "Capture in your own words",
+        body: "Type or dictate a whole visit. It's split into separate issues, and promises like \"I'll send it by Friday\" become commitments with due dates.",
+      },
+      {
+        title: "AI triage",
+        body: "Category, sentiment, urgency, products, order numbers and rupee impact; a priority; resolution steps and a ready-to-send WhatsApp reply.",
+      },
+      {
+        title: "Evidence before escalation",
+        body: "Each complaint is checked against the retailer's orders, the price list and credit records, with a verdict and the evidence still needed. Field evidence — photos, invoices, payment proofs — is checked as it's added.",
+      },
+      {
+        title: "SLA and escalation",
+        body: "Deadlines from 4 hours (Critical) to 96 hours (Low). Escalation moves a query one level up the sales hierarchy with a fresh case file.",
+      },
+      {
+        title: "A copilot grounded in the database",
+        body: "\"What did I promise this store?\" is answered from the database first; a connected LLM only rewords those facts.",
+      },
+    ],
+    architecture: {
+      caption:
+        "Single-port app: FastAPI serves the API and the built React UI. AI runs as a rules engine first, with an optional OpenAI-compatible LLM merged in and validated.",
+      stages: [
+        {
+          label: "Client",
+          nodes: [
+            { title: "React 18 + TypeScript", detail: "Mobile-first · 10 pages" },
+            { title: "Voice capture", detail: "Browser speech API" },
+          ],
+        },
+        {
+          label: "API",
+          nodes: [
+            { title: "FastAPI", detail: "27 endpoints" },
+            { title: "User scope", detail: "Hierarchy-based views" },
+          ],
+        },
+        {
+          label: "Intelligence",
+          nodes: [
+            { title: "ResolveIQ engine", detail: "Offline rules · deterministic", accent: true },
+            { title: "Evidence check", detail: "Orders · prices · credit" },
+            { title: "Escalation rules", detail: "LLM can add, never remove", accent: true },
+          ],
+        },
+        {
+          label: "Optional LLM",
+          nodes: [{ title: "OpenAI-compatible", detail: "Gemini · Groq · Ollama · OpenRouter" }],
+        },
+        {
+          label: "Data",
+          nodes: [{ title: "SQLite (WAL)", detail: "Queries · events · follow-ups" }],
+        },
+      ],
+    },
+    stack: [
+      { group: "Frontend", items: ["React 18", "TypeScript", "Vite 6", "Tailwind CSS 4", "Recharts"] },
+      { group: "Backend", items: ["Python", "FastAPI", "Uvicorn", "SQLite"] },
+      { group: "AI", items: ["Rule-based NLP engine", "OpenAI-compatible LLM adapter", "Image-capable models (optional)"] },
+    ],
+    implementation: [
+      {
+        title: "Rules first, LLM second",
+        body: "Fields with fixed values (category, sentiment, priority) are taken from the LLM only if valid; free text is trimmed and length-limited; any error falls back to the built-in result unchanged.",
+      },
+      {
+        title: "Escalation the model can't weaken",
+        body: "Escalate when more than ₹25,000 is at stake, on a third repeat complaint in 60 days, for an angry Tier A retailer, on competitor or stop-ordering risk, on an SLA breach, or when records contradict a claim of ₹10,000+. The LLM may add a reason, never remove one.",
+      },
+      {
+        title: "Promises become tasks",
+        body: "Phrases like tomorrow, by Friday, within 2 days or by 28/11 are converted into due dates in India time, so commitments show up on the follow-ups page.",
+      },
+      {
+        title: "Recommends, never acts",
+        body: "The AI suggests a verdict, an action and a reply; a person still clicks Escalate or Resolve. Every analysis records whether it came from the engine or a specific model.",
+      },
+    ],
+    evidence: {
+      intro: "What the prototype covers, from the repository and its seeded demo dataset — not business outcomes.",
+      metrics: [
+        { value: "9", label: "Query categories", note: "Order delay to scheme credit" },
+        { value: "6", label: "Escalation rules", note: "Explicit and auditable" },
+        { value: "27", label: "API endpoints", note: "FastAPI" },
+        { value: "150", label: "Seeded demo queries", note: "32 retailers · ~400 orders" },
+      ],
+    },
+    sample: {
+      title: "From a store visit to tracked work",
+      caption: "Capture page with the built-in engine; the demo retailer and products are fictional. Abridged.",
+      language: "text",
+      content: `Visit note: "Order ORD-24611 for 20 cases of Zesty Masala
+Noodles not delivered after 6 days… 4 cartons of sunflower oil
+leaking… Diwali scheme goods still pending… I will check with
+the distributor and confirm the date by tomorrow."
+
+→ 3 issues     Order Delay (High) · Damaged Product · Scheme & Promotion
+→ 2 promises   e.g. "confirm the delivery date" — due tomorrow
+→ sentiment    Angry — "handle with priority"
+→ save all     3 tracked queries with SLAs + 2 follow-ups`,
+    },
+    decisions: [
+      { decision: "Built-in engine before any LLM", why: "It works offline at zero cost, and its output is the floor the LLM can only improve." },
+      { decision: "Explicit escalation rules", why: "Managers can see exactly why a case reached them, and a model can't quietly drop a risk." },
+      { decision: "Synthetic company and data", why: "A realistic demo — sales hierarchy, orders, price lists — with no real retailer data exposed." },
+    ],
+    limitations: [
+      "No real sign-in yet: the current user is a header for demo switching; production needs OIDC and server-side roles.",
+      "No automated backend tests yet — the SLA, escalation and evidence rules are the first to cover.",
+      "Demo order numbers are random, so many evidence checks report a missing reference; real order data would make them far more useful.",
+    ],
+    disclaimer:
+      "Independent proposed solution on synthetic data for a fictional company, Sunrise Consumer Products. Not affiliated with or deployed at any FMCG company.",
+    links: [{ label: "View repository", href: "https://github.com/govindaraj-mn/resolveiq" }],
+  },
 ];
 
 export const additionalWork = [

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Github, Info } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
 import { site } from "@/lib/site";
 import { caseSection } from "@/lib/case-sections";
+import { EXPLAINER_SLUGS } from "@/lib/explainers";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -115,6 +116,7 @@ export default async function CaseStudyPage({ params }: Params) {
       </header>
 
       <Container>
+        {EXPLAINER_SLUGS.has(p.slug) && (
         <section aria-labelledby="explainer-title" className="border-t border-white/[0.07] py-16 sm:py-20">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -129,6 +131,7 @@ export default async function CaseStudyPage({ params }: Params) {
             <ProjectExplainer slug={p.slug} />
           </Reveal>
         </section>
+        )}
 
         <Block id={caseSection.problem} index="01" label="The problem">
           <Reveal>

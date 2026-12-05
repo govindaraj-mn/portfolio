@@ -8,6 +8,12 @@
 
 const trim = (value: string | undefined) => (value ?? "").trim();
 
+/** "www.linkedin.com/in/x" → "https://www.linkedin.com/in/x", so a missing scheme can't turn a link into a local path. */
+const toUrl = (value: string | undefined) => {
+  const v = trim(value).replace(/\/+$/, "");
+  return v && !/^https?:\/\//i.test(v) ? `https://${v}` : v;
+};
+
 /**
  * Canonical URL for SEO, the sitemap and share previews. Set NEXT_PUBLIC_SITE_URL to
  * override; on Vercel it otherwise falls back to the project's production domain,
@@ -15,7 +21,7 @@ const trim = (value: string | undefined) => (value ?? "").trim();
  */
 const vercelProduction = trim(process.env.VERCEL_PROJECT_PRODUCTION_URL);
 const siteUrl =
-  trim(process.env.NEXT_PUBLIC_SITE_URL) || (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
+  toUrl(process.env.NEXT_PUBLIC_SITE_URL) || (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000");
 
 export const site = {
   name: "Govindaraj M N",
@@ -29,7 +35,7 @@ export const site = {
   url: siteUrl,
   links: {
     github: "https://github.com/govindaraj-mn",
-    linkedin: trim(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    linkedin: toUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
     email: trim(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   },
 } as const;

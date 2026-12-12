@@ -99,6 +99,21 @@ npm ci && npm run build && npm start
 
 `npm start` serves on port 3000; set `PORT` to change it. Put it behind a reverse proxy with HTTPS.
 
+## Explainer videos (MP4)
+
+The animated case-study explainers can also be rendered as MP4 files for LinkedIn, posts or decks. Each video has a title card, the explainer played once, and a closing card with your name and the repository link. Videos are 2560×1440, H.264, 60 fps and about 32 seconds long.
+
+1. Start the dev server: `npm run dev`. The `/record/[slug]` page only exists in development.
+2. Render all three videos:
+
+   ```bash
+   npm run record:explainers -- recordings http://localhost:3000
+   ```
+
+   To render a single video, add its slug at the end, for example `incident-intelligence`.
+
+The files are written to `recordings/` (which git ignores), with a `-poster.jpg` thumbnail next to each video. The script needs ffmpeg and Google Chrome; set `RECORD_BROWSER=chromium` to use Playwright's Chromium instead.
+
 ## Performance and accessibility notes
 
 - The 3D scene is code-split and loads only on the client. It pauses when it is off-screen or the tab is hidden, renders a single still frame under `prefers-reduced-motion`, uses fewer particles on small screens, and falls back to a static gradient when WebGL is unavailable.

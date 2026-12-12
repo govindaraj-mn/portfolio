@@ -1,19 +1,26 @@
-// Records each explainer from the dev server's /record/<slug> page to an MP4.
-// Needs the dev server running (npm run dev), ffmpeg, and playwright-core (npm i -D playwright-core && npx playwright install chromium).
-// Usage: node scripts/record-explainers.mjs recordings [baseUrl]
+// Records each explainer from the dev server's /record/<slug> page to an MP4
+// (title card → explainer → closing card), 2560×1440, H.264, 60 fps.
+//
+// Needs: the dev server running (npm run dev), ffmpeg on PATH, and Google Chrome
+// (or set RECORD_BROWSER=chromium after `npx playwright install chromium`).
+//
+// Usage: npm run record:explainers -- [outDir] [baseUrl] [slug…]
+//   e.g. npm run record:explainers -- recordings http://localhost:3001 incident-intelligence
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
 
-const outDir = path.resolve(process.argv[2]);
-const base = process.argv[3] ?? "http://localhost:3000";
-const slugs = ["fmcg-retailer-intelligence", "incident-intelligence", "support-ticket-intelligence"];
+const outDir = path.resolve(process.argv[2] ?? "recordings");
+const base = (process.argv[3] ?? "http://localhost:3000").replace(/\/$/, "");
+const ALL = ["fmcg-retailer-intelligence", "incident-intelligence", "support-ticket-intelligence"];
+const slugs = process.argv.length > 4 ? process.argv.slice(4) : ALL;
 const W = 1280, H = 720, SCALE = 2, FPS = 60;
 
 mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch();
+const browser =
+  process.env.RECORD_BROWSER === "chromium" ? await chromium.launch() : await chromium.launch({ channel: "chrome" });
 
 for (const slug of slugs) {
   const frameDir = path.join(os.tmpdir(), "explainer-frames", slug);
@@ -38,7 +45,7 @@ for (const slug of slugs) {
   await page.waitForTimeout(400); // capture the empty stage first
   const t0 = Date.now() / 1000;
   await page.evaluate(() => window.__startExplainer());
-  await page.waitForFunction(() => window.__explainerDone === true, null, { timeout: 120_000, polling: 100 });
+  await page.waitForFunction(() => window.__explainerDone === true, null, { timeout: 180_000, polling: 100 });
   await page.waitForTimeout(600);
   const tEnd = Date.now() / 1000;
   await cdp.send("Page.stopScreencast");
@@ -63,6 +70,8 @@ for (const slug of slugs) {
     "-vf", `fps=${FPS},scale=${W * SCALE}:${H * SCALE}:flags=lanczos,format=yuv420p`,
     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-movflags", "+faststart", out,
   ]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "8", "-i", out, "-frames:v", "1", "-q:v", "2", out.replace(/\.mp4$/, "-poster.jpg")]);
+  rmSync(frameDir, { recursive: true, force: true });
   console.log(`${slug}: ${used.length} frames, ${(tEnd - t0).toFixed(1)}s -> ${out}`);
 }
 

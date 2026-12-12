@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "ask:index": "tsx --env-file-if-exists=.env.local scripts/build-ask-index.ts",
-    "ask:eval": "tsx --env-file-if-exists=.env.local scripts/eval-ask.ts"
+    "ask:eval": "tsx --env-file-if-exists=.env.local scripts/eval-ask.ts",
+    "record:explainers": "node scripts/record-explainers.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.8.1",
@@ -31,6 +32,7 @@
     "@types/three": "^0.176.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "15.5",
+    "playwright-core": "^1.66.0",
     "tailwindcss": "^4.1.7",
     "tsx": "^4.23.15",
     "typescript": "^5.8.3"

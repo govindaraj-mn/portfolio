@@ -110,6 +110,47 @@ export const services: Service[] = [
   },
 ];
 
+/**
+ * Fixed-scope offers for teams that want a defined first project. Each one is backed by a
+ * case study on this site; timelines are typical, not promises, and the price is agreed
+ * after scoping.
+ */
+export type StarterOffer = {
+  title: string;
+  forWho: string;
+  body: string;
+  includes: string[];
+  timeline: string;
+  proof: { label: string; href: string };
+};
+
+export const starterOffers: StarterOffer[] = [
+  {
+    title: "Support Ticket Auto-Triage",
+    forWho: "For support teams sorting tickets by hand.",
+    body: "A classifier trained on your own ticket history that labels and routes new tickets automatically, delivered as an API your helpdesk can call.",
+    includes: ["Model trained on your tickets", "Routing API with health checks", "Accuracy report on your data"],
+    timeline: "Typically 2–3 weeks",
+    proof: { label: "Support Ticket Intelligence: 88.3% accuracy", href: "/work/support-ticket-intelligence" },
+  },
+  {
+    title: "Knowledge Assistant over Your Docs",
+    forWho: "For teams whose answers live in runbooks, SOPs and wikis.",
+    body: "An assistant that searches your documents and answers with citations, and says so when the documents don't contain the answer instead of guessing.",
+    includes: ["Document ingestion & hybrid search", "Cited answers or an honest abstain", "Retrieval quality report"],
+    timeline: "Typically 3–4 weeks",
+    proof: { label: "AI Incident Response Intelligence: 0.87 citation rate", href: "/work/incident-intelligence" },
+  },
+  {
+    title: "AI Incident Assistant Pilot",
+    forWho: "For IT and operations teams handling recurring incidents.",
+    body: "An agent that gathers evidence from your monitoring and runbooks, ranks likely root causes and proposes a fix — and changes nothing until a person approves.",
+    includes: ["Investigation agent over your tools", "Runbook retrieval", "Human approval before any action"],
+    timeline: "Pilot in 4–6 weeks",
+    proof: { label: "AI Incident Response Agent: 100% safety pass rate", href: "/work/incident-response-agent" },
+  },
+];
+
 export const processSteps = [
   {
     step: "01",

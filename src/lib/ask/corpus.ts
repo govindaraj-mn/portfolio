@@ -6,7 +6,7 @@
  * The assistant can only answer from these passages.
  */
 import { additionalWork, projects } from "@/content/projects";
-import { capabilities, focusAreas, principles, processSteps, services } from "@/content/home";
+import { capabilities, focusAreas, principles, processSteps, services, starterOffers } from "@/content/home";
 import { caseSection } from "@/lib/case-sections";
 import { site } from "@/lib/site";
 
@@ -168,6 +168,13 @@ function profilePassages(): Passage[] {
       source: "Services",
       href: "/#services",
       text: `Service offered — ${s.title}: ${s.body} Deliverables: ${s.deliverables.join(", ")}.`,
+    })),
+    ...starterOffers.map((o, i) => ({
+      id: `offer:${i + 1}`,
+      title: o.title,
+      source: "Services",
+      href: "/#services",
+      text: `Fixed-scope starter engagement — ${o.title}. ${o.forWho} ${o.body} Includes: ${o.includes.join(", ")}. ${o.timeline}; price fixed after a scoping call. Built on: ${o.proof.label}.`,
     })),
     {
       id: "profile:process",

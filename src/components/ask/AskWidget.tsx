@@ -12,8 +12,8 @@ import { mark } from "@/lib/mark";
 function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox={mark.viewBox} className={className} aria-hidden>
-      <g fill="none" stroke={mark.paper} strokeWidth="2.2" strokeLinecap="round">
-        <path d={mark.outer} />
+      <g fill="none" stroke={mark.paper} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d={mark.outer} strokeWidth="3.2" />
         <path d={mark.middle} strokeOpacity=".55" />
       </g>
       <path d={mark.path} stroke={mark.gold} strokeWidth="2.6" strokeLinecap="round" />

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -8,6 +9,15 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IncidentExplainer } from "@/components/explainers/IncidentExplainer";
 import { site } from "@/lib/site";
+
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
+  ssr: false,
+  loading: () => (
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="size-[42vmin] rounded-full bg-[radial-gradient(circle,rgba(201,169,110,0.18),rgba(159,183,224,0.05)_45%,transparent_70%)]" />
+    </div>
+  ),
+});
 
 /** The last line renders in gold italic. */
 const headline = ["9 years resolving", "production incidents.", "Now I build AI that", "investigates before you."];
@@ -25,6 +35,8 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const visualY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const visualOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   return (
     <section
@@ -36,9 +48,22 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_70%_40%,#0f1a33_0%,#060a14_45%,#04060c_80%)]" />
       <div aria-hidden className="absolute inset-0 -z-20 grid-lines [mask-image:radial-gradient(70%_60%_at_65%_45%,black,transparent)]" />
       <div aria-hidden className="absolute right-[-10%] top-[10%] -z-20 size-[55vmax] rounded-full bg-gold/[0.05] blur-[120px]" />
+
+      {/* 3D scene: dimmed behind the copy on mobile; on desktop it frames the explainer panel. */}
+      <motion.div
+        style={reduce ? undefined : { y: sceneY, opacity: visualOpacity, scale: sceneScale }}
+        className="absolute inset-0 -z-10 md:left-[30%] lg:left-[44%]"
+      >
+        {/* Static dimming lives here: the motion wrapper's inline opacity would override these classes. */}
+        <div className="absolute inset-0 opacity-40 md:opacity-70 lg:opacity-90">
+          <HeroScene />
+        </div>
+      </motion.div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:via-ink/30" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
 
-      <Container className="grid flex-1 items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+      {/* Top-aligned on desktop: the explainer's height varies, and centring would make the copy jump. */}
+      <Container className="grid flex-1 items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12 lg:py-20 xl:pt-24">
         <div>
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -130,7 +155,7 @@ export function Hero() {
               <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <IncidentExplainer />
+          <IncidentExplainer surface="glass" />
         </motion.div>
       </Container>
 

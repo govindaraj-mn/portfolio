@@ -12,6 +12,8 @@ export type ExplainerMode = {
   /** "video" plays once, hides the controls and calls onComplete at the end. */
   variant?: "default" | "video";
   onComplete?: () => void;
+  /** "glass" lets a backdrop (the hero's 3D scene) glow through a frosted panel. */
+  surface?: "solid" | "glass";
 };
 
 type Props = ExplainerMode & {
@@ -22,6 +24,33 @@ type Props = ExplainerMode & {
 };
 
 const DEFAULT_MS = 3800;
+
+/**
+ * Keeps an element at the tallest height it has reached, so the panel doesn't grow and
+ * shrink as steps change (which shifted everything laid out around it). Resets when the
+ * width changes, since text wraps differently at another width.
+ */
+function useTallest<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [minHeight, setMinHeight] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let width = el.offsetWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.offsetWidth !== width) {
+        width = el.offsetWidth;
+        el.style.minHeight = "";
+        setMinHeight(0);
+      }
+      const h = el.offsetHeight;
+      setMinHeight((m) => (h > m ? h : m));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, minHeight || undefined] as const;
+}
 const HOLD_LAST_MS = 2600;
 
 /**
@@ -36,6 +65,7 @@ export function ExplainerPlayer({
   note = "Animated illustration with sample data — not a screen recording of the live system.",
   variant = "default",
   onComplete,
+  surface = "solid",
 }: Props) {
   const video = variant === "video";
   const ref = useRef<HTMLDivElement>(null);
@@ -44,6 +74,8 @@ export function ExplainerPlayer({
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [runId, setRunId] = useState(0);
+  const [stageRef, stageMin] = useTallest<HTMLDivElement>();
+  const [captionRef, captionMin] = useTallest<HTMLDivElement>();
 
   useEffect(() => {
     if (reduce && !video) setPlaying(false);
@@ -81,7 +113,15 @@ export function ExplainerPlayer({
   };
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-navy-950">
+    <div
+      ref={ref}
+      className={cn(
+        "overflow-hidden rounded-[22px] border",
+        surface === "glass"
+          ? "border-white/[0.12] bg-navy-950/45 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-[6px]"
+          : "border-white/[0.08] bg-navy-950",
+      )}
+    >
       {/* Title bar */}
       <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] px-5 py-3.5 sm:px-6">
         <p className="flex min-w-0 items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist">
@@ -148,13 +188,25 @@ export function ExplainerPlayer({
       </ol>
 
       {/* Stage */}
-      <div aria-hidden className="relative min-h-[380px] overflow-hidden p-5 sm:min-h-[360px] sm:p-8">
+      <div
+        ref={stageRef}
+        aria-hidden
+        style={{ minHeight: stageMin }}
+        className="relative min-h-[380px] overflow-hidden p-5 sm:min-h-[360px] sm:p-8"
+      >
         <div className="pointer-events-none absolute inset-0 grid-lines opacity-50" />
         <div className="relative">{render(step, reduce)}</div>
       </div>
 
       {/* Caption */}
-      <div className="flex flex-col gap-2 border-t border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div
+        ref={captionRef}
+        style={{ minHeight: captionMin }}
+        className={cn(
+          "flex flex-col gap-2 border-t border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+          surface === "glass" && "bg-navy-950/70",
+        )}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
             key={step}

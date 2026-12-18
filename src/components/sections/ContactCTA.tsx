@@ -1,12 +1,15 @@
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { SceneBackdrop } from "@/components/three/SceneBackdrop";
 import { site } from "@/lib/site";
 
 export function ContactCTA() {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden py-32 sm:py-44">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_100%,rgba(201,169,110,0.16),transparent_70%)]" />
+      {/* The hero's neural scene returns, dimmed and masked so the headline stays readable. */}
+      <SceneBackdrop className="pointer-events-none absolute inset-0 -z-10 opacity-35 [mask-image:radial-gradient(60%_60%_at_50%_50%,black,transparent)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
       {/* concentric rings */}
       <div aria-hidden className="absolute left-1/2 top-full -z-10 -translate-x-1/2 -translate-y-1/2">

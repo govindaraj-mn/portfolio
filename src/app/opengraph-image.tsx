@@ -24,13 +24,13 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <svg width="72" height="72" viewBox={mark.viewBox}>
-            <g fill="none" stroke={mark.paper} strokeWidth="1.5" strokeLinecap="round">
-              <path d={mark.outer} strokeOpacity=".9" />
+            <g fill="none" stroke={mark.paper} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d={mark.outer} strokeWidth={mark.outerWidth} />
               <path d={mark.middle} strokeOpacity=".55" />
               <path d={mark.inner} strokeOpacity=".55" />
               <path d={mark.walls} strokeOpacity=".45" />
             </g>
-            <path d={mark.path} stroke={mark.gold} strokeWidth="2" strokeLinecap="round" />
+            <path d={mark.path} stroke={mark.gold} strokeWidth={mark.pathWidth} strokeLinecap="round" />
             <circle cx={mark.core.cx} cy={mark.core.cy} r={mark.core.r} fill={mark.gold} />
           </svg>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: "#c9a96e", fontFamily: "monospace" }}>

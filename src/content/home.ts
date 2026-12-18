@@ -20,16 +20,28 @@ export type Capability = { icon: LucideIcon; title: string; body: string; tags: 
 
 export const capabilities: Capability[] = [
   {
+    icon: Library,
+    title: "Retrieval-Augmented Generation",
+    body: "Hybrid retrieval, fusion and re-ranking with grounded, cited generation — evaluated at the retrieval layer, not just by how the answer reads.",
+    tags: ["FAISS", "BM25", "RRF", "MMR"],
+  },
+  {
     icon: Bot,
     title: "AI Agents & Agentic Workflows",
     body: "Agents that call real tools with scoped permissions, stream what they did, and fall back gracefully when the model is unavailable.",
     tags: ["LangGraph", "Tool gateways", "SSE streaming"],
   },
   {
-    icon: Library,
-    title: "Retrieval-Augmented Generation",
-    body: "Hybrid retrieval, fusion and re-ranking with grounded, cited generation — evaluated at the retrieval layer, not just by how the answer reads.",
-    tags: ["FAISS", "BM25", "RRF", "MMR"],
+    icon: Workflow,
+    title: "Ticket Triage & Workflow Automation",
+    body: "Classification and routing that take manual sorting off support teams, plus next-best-action logic where every decision is traceable.",
+    tags: ["NLP", "Triage", "Decision models"],
+  },
+  {
+    icon: ShieldCheck,
+    title: "AI Evaluation & Guardrails",
+    body: "Benchmarks, leak-aware test sets, failure analysis and constrained outputs that abstain rather than guess.",
+    tags: ["Recall@k", "Groundedness", "Failure replay"],
   },
   {
     icon: Building2,
@@ -54,18 +66,6 @@ export const capabilities: Capability[] = [
     title: "Cloud Infrastructure & MLOps",
     body: "Infrastructure as code, containerised services, GitOps delivery and autoscaling workloads on Kubernetes.",
     tags: ["AWS EKS", "Terraform", "Argo CD", "Helm"],
-  },
-  {
-    icon: ShieldCheck,
-    title: "AI Evaluation & Guardrails",
-    body: "Benchmarks, leak-aware test sets, failure analysis and constrained outputs that abstain rather than guess.",
-    tags: ["Recall@k", "Groundedness", "Failure replay"],
-  },
-  {
-    icon: Workflow,
-    title: "Automation & Intelligent Workflows",
-    body: "Classification, routing and next-best-action logic that removes manual triage and makes every decision traceable.",
-    tags: ["NLP", "Triage", "Decision models"],
   },
 ];
 
@@ -198,12 +198,12 @@ export const principles = [
 ];
 
 export const focusAreas = [
-  { title: "Problem discovery", body: "Starting from the workflow and the people in it, not from the model." },
-  { title: "Solution architecture", body: "Choosing between rules, ML, retrieval and agents on evidence." },
-  { title: "Agentic AI", body: "Tool-using agents with scoped, auditable access to real systems." },
-  { title: "Full-stack engineering", body: "Interface, API and data model — the whole product, not a notebook." },
-  { title: "Enterprise integrations", body: "Fitting into existing data, permissions and applications." },
-  { title: "Deployment & operations", body: "Containers, GitOps, monitoring and the work after launch." },
+  { title: "Ticket triage & routing", body: "Classifiers that label and route tickets so people stop sorting by hand." },
+  { title: "Knowledge assistants", body: "Answers from your runbooks, SOPs and wikis — cited, or an honest “not found”." },
+  { title: "Incident investigation", body: "Agents that gather evidence and rank root causes, with a human approving any fix." },
+  { title: "Operations background", body: "9+ years of escalations, root-cause analysis and work under SLAs." },
+  { title: "Full-stack delivery", body: "Interface, API and data model — the whole product, not a notebook." },
+  { title: "Deployment & monitoring", body: "Docker, Kubernetes, Prometheus and Grafana, and the work after launch." },
 ];
 
 export const stackMarquee = [

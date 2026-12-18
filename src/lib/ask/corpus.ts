@@ -135,9 +135,10 @@ function profilePassages(): Passage[] {
       href: "/#about",
       // Mirrors the About section (src/components/sections/About.tsx); keep the two in step.
       text: join(
-        `${site.name} (Govind) is an ${site.role}, also working as ${site.roles.slice(1).join(" and ")}, based in ${site.location}.`,
-        "He is an engineer focused on building AI-powered solutions for real business problems, working at the intersection of business, AI engineering and software delivery: understanding how a team actually works, designing something practical, and taking it all the way to a running system.",
-        "His projects span agentic applications, retrieval-augmented generation, production NLP and MLOps platforms. The common thread is reliability — measuring what a system does, understanding where it fails, and shipping it as software that can be deployed, monitored and improved.",
+        `${site.name} (Govind) is an ${site.role} based in ${site.location}.`,
+        "Before moving into AI engineering he spent over 9 years in production technical support and escalation engineering, investigating customer-impacting incidents and doing root-cause analysis. He now builds AI systems for support and IT operations teams, such as ticket triage, cited knowledge assistants and incident investigation agents.",
+        "In that work he investigated customer-impacting incidents, read logs, traced root causes under SLA pressure and wrote knowledge-base articles. Now he builds the AI he wanted back then: assistants that answer from runbooks with citations, classifiers that route tickets, and agents that gather evidence before anyone opens a dashboard. Each is measured, and none acts on production without a person approving it.",
+        "Because he has seen what breaks, he treats AI systems as software systems: measuring what they do, studying where they fail, and shipping them so they can be deployed, monitored and improved.",
         "All case studies on this site are personal projects or prototypes with public code, not client engagements.",
       ),
     },

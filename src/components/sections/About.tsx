@@ -14,8 +14,8 @@ export function About() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 id="about-title" className="mt-6 font-display text-[2.5rem] leading-[1.04] text-paper text-balance sm:text-5xl lg:text-[3.5rem]">
-                An engineer who starts with the problem,{" "}
-                <em className="text-gold-gradient">not the model.</em>
+                Nine years of incidents taught me{" "}
+                <em className="text-gold-gradient">what AI should actually do.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -37,15 +37,22 @@ export function About() {
             <Reveal delay={0.1}>
               <div className="space-y-6 text-lg leading-relaxed text-mist sm:text-xl">
                 <p>
-                  I&apos;m Govindaraj (Govind to most people) — an engineer focused on building{" "}
-                  <span className="text-paper">AI-powered solutions for real business problems</span>. I work at the
-                  intersection of business, AI engineering and software delivery: understanding how a team actually
-                  works, designing something practical, and taking it all the way to a running system.
+                  I&apos;m Govindaraj (Govind to most people). For over nine years I worked in{" "}
+                  <span className="text-paper">production technical support and escalation engineering</span> —
+                  investigating customer-impacting incidents, reading logs, tracing root causes under SLA pressure and
+                  writing the knowledge-base articles so the next engineer wouldn&apos;t have to start from zero.
                 </p>
                 <p>
-                  My projects span agentic applications, retrieval-augmented generation, production NLP and MLOps
-                  platforms. The common thread is reliability — measuring what a system does, understanding where it
-                  fails, and shipping it as software that can be deployed, monitored and improved.
+                  Now I build the AI I wanted back then:{" "}
+                  <span className="text-paper">
+                    assistants that answer from runbooks with citations, classifiers that route tickets, and agents
+                    that gather the evidence before anyone opens a dashboard
+                  </span>
+                  . Each one is measured, and none is allowed to act on production without a person approving it.
+                </p>
+                <p>
+                  Because I&apos;ve seen what breaks, I treat AI systems as software systems: measure what they do,
+                  study where they fail, and ship them so they can be deployed, monitored and improved.
                 </p>
               </div>
             </Reveal>

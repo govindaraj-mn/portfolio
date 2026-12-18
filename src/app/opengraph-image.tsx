@@ -37,12 +37,12 @@ export default function OpengraphImage() {
             {`${site.name} · ${site.role}`.toUpperCase()}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.05, maxWidth: 900 }}>
-          <span>I turn complex business problems into</span>
-          <span style={{ color: "#c9a96e", fontStyle: "italic" }}>intelligent AI solutions.</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 64, lineHeight: 1.08, maxWidth: 1000 }}>
+          <span>9 years resolving production incidents.</span>
+          <span style={{ color: "#c9a96e", fontStyle: "italic" }}>Now I build AI that investigates before you.</span>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#a3abbc", fontFamily: "sans-serif" }}>
-          AI agents · RAG · Enterprise AI applications · MLOps
+          RAG · AI agents · Ticket triage · AIOps
         </div>
       </div>
     ),

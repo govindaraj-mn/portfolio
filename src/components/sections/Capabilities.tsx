@@ -14,10 +14,10 @@ export function Capabilities() {
           eyebrow="Capabilities"
           title={
             <>
-              The full stack of <em className="text-gold-gradient">applied AI.</em>
+              Everything an AI system for <em className="text-gold-gradient">operations teams</em> needs.
             </>
           }
-          intro="From the model and the retrieval layer to the API, the interface and the infrastructure it runs on — the parts that turn an idea into a working system."
+          intro="Retrieval, models and agents first — then the APIs, interfaces, evaluation and infrastructure that put them in front of support and IT teams and keep them honest."
         />
         <ul className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((c, i) => (

@@ -19,7 +19,7 @@ export function Services() {
               Ways we can <em className="text-gold-gradient">work together.</em>
             </>
           }
-          intro="For SMEs, mid-sized enterprises and startups — retail, FMCG, manufacturing and beyond — exploring where AI can make a measurable difference. Engagements are scoped to what can actually be delivered."
+          intro="For support, IT operations and other operations-heavy teams — field sales included — at startups, SMEs and mid-sized companies that want AI to take real work off people's plates. Engagements are scoped to what can actually be delivered."
         />
         <ol className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (

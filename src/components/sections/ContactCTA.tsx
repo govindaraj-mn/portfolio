@@ -22,10 +22,12 @@ export function ContactCTA() {
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">06 — Contact</p>
           <h2 id="cta-title" className="mx-auto mt-6 max-w-4xl font-display text-5xl leading-[1.02] text-paper text-balance sm:text-6xl lg:text-[5.2rem]">
-            Have a problem worth <em className="text-gold-gradient">solving with AI?</em>
+            Too many tickets? Too many incidents?{" "}
+            <em className="text-gold-gradient">Let&apos;s look at them together.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-mist">
-            Whether you&apos;re hiring an AI Forward Deployed Engineer or exploring an AI project, tell me about the problem.
+            Whether you&apos;re hiring an AI Forward Deployed Engineer or want a first AI project for your support or
+            operations team, tell me about the problem.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <ButtonLink href="/contact">Start a conversation</ButtonLink>

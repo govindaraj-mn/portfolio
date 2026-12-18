@@ -1,31 +1,30 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { IncidentExplainer } from "@/components/explainers/IncidentExplainer";
 import { site } from "@/lib/site";
 
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
-  ssr: false,
-  loading: () => (
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="size-[42vmin] rounded-full bg-[radial-gradient(circle,rgba(201,169,110,0.18),rgba(159,183,224,0.05)_45%,transparent_70%)]" />
-    </div>
-  ),
-});
+/** The last line renders in gold italic. */
+const headline = ["9 years resolving", "production incidents.", "Now I build AI that", "investigates before you."];
 
-const headline = ["I turn complex", "business problems", "into intelligent", "AI solutions."];
+/** Headline numbers from the case studies; keep in step with src/content/projects.ts. */
+const proof = [
+  { value: "88.3%", label: "ticket triage accuracy" },
+  { value: "0.87", label: "RAG citation rate" },
+  { value: "100%", label: "agent safety pass rate" },
+];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const sceneOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const visualY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const visualOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   return (
     <section
@@ -37,74 +36,101 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_70%_40%,#0f1a33_0%,#060a14_45%,#04060c_80%)]" />
       <div aria-hidden className="absolute inset-0 -z-20 grid-lines [mask-image:radial-gradient(70%_60%_at_65%_45%,black,transparent)]" />
       <div aria-hidden className="absolute right-[-10%] top-[10%] -z-20 size-[55vmax] rounded-full bg-gold/[0.05] blur-[120px]" />
-
-      {/* 3D scene — sits right on desktop, behind the copy on mobile */}
-      <motion.div
-        style={reduce ? undefined : { y: sceneY, opacity: sceneOpacity, scale: sceneScale }}
-        className="absolute inset-0 -z-10 opacity-60 md:left-[30%] md:opacity-100 lg:left-[38%]"
-      >
-        <HeroScene />
-      </motion.div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent md:via-ink/40" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
 
-      <Container className="flex flex-1 flex-col justify-center py-16 lg:py-24">
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold/60" />
-            <span className="relative inline-flex size-2 rounded-full bg-gold" />
-          </span>
-          {site.roles.map((r, i) => (
-            <span key={r} className="flex items-center gap-3">
-              {i > 0 && <span aria-hidden className="text-gold/50">/</span>}
-              {r}
+      <Container className="grid flex-1 items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+        <div>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist"
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold/60" />
+              <span className="relative inline-flex size-2 rounded-full bg-gold" />
             </span>
-          ))}
-        </motion.p>
+            {site.roles.map((r, i) => (
+              <span key={r} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden className="text-gold/50">/</span>}
+                {r}
+              </span>
+            ))}
+          </motion.p>
 
-        <h1
-          id="hero-title"
-          className="mt-8 max-w-[15ch] font-display text-[3.1rem] leading-[0.98] tracking-[-0.02em] text-paper sm:text-7xl lg:text-[6.2rem]"
-        >
-          {headline.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.06em]">
-              <motion.span
-                className={i === 3 ? "block italic text-gold-gradient" : "block"}
-                initial={reduce ? false : { y: "105%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 1.1, delay: 0.2 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
+          <h1
+            id="hero-title"
+            className="mt-8 font-display text-[2.7rem] leading-[1] tracking-[-0.02em] text-paper sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]"
+          >
+            {headline.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className={i === headline.length - 1 ? "block italic text-gold-gradient" : "block"}
+                  initial={reduce ? false : { y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 1.1, delay: 0.2 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.75 }}
-          className="mt-8 max-w-xl text-lg leading-relaxed text-mist sm:text-xl"
-        >
-          AI Forward Deployed Engineer building practical systems, intelligent agents and enterprise applications —{" "}
-          <span className="text-paper">from problem discovery to production deployment.</span>
-        </motion.p>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.75 }}
+            className="mt-8 max-w-xl text-lg leading-relaxed text-mist sm:text-xl"
+          >
+            {site.description}
+          </motion.p>
 
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.9 }}
+            className="mt-10 flex flex-col gap-3 sm:flex-row"
+          >
+            <ButtonLink href="/work">Explore My Work</ButtonLink>
+            <ButtonLink href="/contact" variant="secondary">
+              Discuss a Project
+            </ButtonLink>
+          </motion.div>
+
+          <motion.ul
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 1.05 }}
+            aria-label="Measured results from the case studies"
+            className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fog"
+          >
+            {proof.map((p) => (
+              <li key={p.label}>
+                <span className="text-gold">{p.value}</span> {p.label}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        {/* Real work instead of a decorative visual: the Incident-RAG explainer, desktop only. */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.9 }}
-          className="mt-10 flex flex-col gap-3 sm:flex-row"
+          transition={{ duration: 1, delay: 0.6 }}
+          style={reduce ? undefined : { y: visualY, opacity: visualOpacity }}
+          className="hidden lg:block"
         >
-          <ButtonLink href="/work">Explore My Work</ButtonLink>
-          <ButtonLink href="/contact" variant="secondary">
-            Discuss a Project
-          </ButtonLink>
+          <div className="mb-3 flex items-center justify-between gap-4 font-mono text-[10.5px] uppercase tracking-[0.18em] text-fog">
+            <span>From my work</span>
+            <Link
+              href="/work/incident-intelligence"
+              className="group inline-flex items-center gap-1.5 text-mist transition-colors hover:text-gold-soft"
+            >
+              Read the case study
+              <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+          <IncidentExplainer />
         </motion.div>
       </Container>
 
@@ -112,8 +138,8 @@ export function Hero() {
         <div className="flex items-end justify-between gap-6 border-t border-white/[0.07] pt-6">
           <dl className="grid flex-1 grid-cols-1 gap-4 font-mono text-[11px] uppercase tracking-[0.16em] sm:grid-cols-3">
             {[
-              ["Focus", "Agents · RAG · Enterprise AI"],
-              ["Delivery", "Discovery → Production"],
+              ["Focus", "AI for support & IT operations"],
+              ["Background", "9+ yrs production support"],
               ["Based in", site.location],
             ].map(([k, v]) => (
               <div key={k} className="flex gap-3 sm:block">

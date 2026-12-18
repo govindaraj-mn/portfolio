@@ -27,10 +27,11 @@ export const site = {
   name: "Govindaraj M N",
   shortName: "Govindaraj",
   role: "AI Forward Deployed Engineer",
-  roles: ["AI Forward Deployed Engineer", "AI Solutions Architect", "AI Systems Builder"],
-  tagline: "I turn complex business problems into intelligent AI solutions.",
+  /** Shown above the hero headline: the current role, then the background that backs it. */
+  roles: ["AI Forward Deployed Engineer", "Former escalation engineer"],
+  tagline: "9 years resolving production incidents. Now I build AI that investigates before you.",
   description:
-    "AI Forward Deployed Engineer building practical systems, intelligent agents and enterprise applications — from problem discovery to production deployment.",
+    "AI Forward Deployed Engineer building RAG assistants, ticket triage and incident agents for support and IT operations teams — measured against benchmarks, with a person approving anything that touches production.",
   location: "Bengaluru, India",
   url: siteUrl,
   links: {

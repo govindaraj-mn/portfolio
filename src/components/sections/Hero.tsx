@@ -88,9 +88,17 @@ export function Hero() {
             className="mt-8 font-display text-[2.7rem] leading-[1] tracking-[-0.02em] text-paper sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]"
           >
             {headline.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
+              // The mask hides each line for its slide-up. Its bottom padding leaves room for descenders
+              // (g, y), and the negative margin keeps the line spacing as it was.
+              <span key={line} className="-mb-[0.12em] block overflow-hidden pb-[0.18em]">
                 <motion.span
-                  className={i === headline.length - 1 ? "block italic text-gold-gradient" : "block"}
+                  className={
+                    i === headline.length - 1
+                      ? // The gradient only paints inside the element's box, so pad it to cover the
+                        // descenders and the italic overhang on the right.
+                        "-mb-[0.14em] -mr-[0.12em] block pb-[0.14em] pr-[0.12em] italic text-gold-gradient"
+                      : "block"
+                  }
                   initial={reduce ? false : { y: "105%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 1.1, delay: 0.2 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}

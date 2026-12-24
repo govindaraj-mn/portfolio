@@ -27,7 +27,8 @@ export function Logo() {
           {initials && (
             <>
               {" "}
-              <span className="italic text-gold-gradient [word-spacing:0.08em]">{initials}</span>
+              {/* Right padding: the gradient only paints inside the box, and the italic N leans past it. */}
+              <span className="pr-[0.12em] italic text-gold-gradient [word-spacing:0.08em]">{initials}</span>
             </>
           )}
         </span>
